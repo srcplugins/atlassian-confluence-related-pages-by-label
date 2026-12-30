@@ -16,11 +16,11 @@ export function registerResolvers({
 }) {
   const service = createService({ confluence: createConfluence({ api, route }) });
   const resolver = new Resolver();
-  resolver.define('load', (request: ResolverRequest) =>
+  resolver.define('related', (request: ResolverRequest) =>
     resolveSafely(
       () => {
         requireLicense(appContext());
-        return service.load(request?.context, request?.payload);
+        return service.related(request?.context, request?.payload);
       },
       (error) => error instanceof UserError,
     ),

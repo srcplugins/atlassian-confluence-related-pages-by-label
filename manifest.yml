@@ -1,23 +1,28 @@
 modules:
-  confluence:spaceSettings:
-    - key: related-pages-by-label
-      resource: main
+  macro:
+    - key: related-pages-by-label-macro
+      resource: macro
       render: native
       resolver:
         function: resolver
-      title: Related Pages by Label for Confluence
-      route: related-pages-by-label
+      title: Related pages by label
+      description: Lists other pages that share this page's labels, the ones sharing the most first.
+      layout: block
+      category: data-and-charts
+      config: true
   function:
     - key: resolver
       handler: index.handler
 resources:
-  - key: main
-    path: src/app.tsx
+  - key: macro
+    path: src/macro.tsx
 permissions:
   scopes:
-    - read:space:confluence
+    - read:page:confluence
+    - read:label:confluence
+    - search:confluence
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/1da29b2f-c6b7-40b3-8b52-d479209b59c5
   runtime:
     name: nodejs24.x
     memoryMB: 256

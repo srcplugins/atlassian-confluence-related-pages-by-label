@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "RP-01",
+      "behavior": "The macro lists pages in the same space sharing the page's labels, most shared first, then most recently updated; the page itself and pages sharing none are left out; ignored labels neither match nor count, and ignoring every label shows the add-labels message",
+      "suite": "tests/hosted/related-pages-by-label.features.spec.mjs",
+      "fixture": "Journaled administrator pages with run-unique labels in the marked fixture space, made oldest first: host H (a, b, c) holding the macro, P3 (a, b, c), P2 and P2-old (a, b), P1 (c), N (d); macro settings changed through REST (journaled, settled by a read)",
+      "assertion": "The rendered list is exactly P3 (3), P2 (2), P2-old (2), P1 (1); with a ignored (given in upper case) it is P3 (2), P1, P2, P2-old (1 each); rows name the space and update date and link to the page; with a, b and c ignored the macro shows the add-labels message",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/boundary.test.mjs"]
+    },
+    {
+      "id": "RP-02",
+      "behavior": "All spaces adds matching pages from other spaces, ranked with the rest; switching back to This space removes them",
+      "suite": "tests/hosted/related-pages-by-label.features.spec.mjs",
+      "fixture": "The RP-01 fixture plus X2 (a, b) in the administrator's personal space, made between P2-old and P2; the macro set to All spaces",
+      "assertion": "The list is exactly P3 (3), P2 (2), X2 (2), P2-old (2), P1 (1), X2's row names the personal space; after This space with maximum 5 it is exactly P3 (3), P2 (2), P2-old (2), P1 (1)",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/boundary.test.mjs"]
+    },
+    {
+      "id": "RP-03",
+      "behavior": "A page drafted from a template holding the macro and labels lists the pages sharing the template's labels",
+      "suite": "tests/hosted/related-pages-by-label.features.spec.mjs",
+      "fixture": "Journaled pages P3 (a, b, c), P2 and P2-old (a, b), P1 (c); a journaled space template with the macro and labels a, b; a journaled draft made in the editor and the template chosen from its Templates panel",
+      "assertion": "The draft's macro lists exactly P3, P2, P2-old with 2 shared labels each (P1 and the template absent), and an independent read shows Confluence copied a and b to the draft",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/boundary.test.mjs"]
+    },
+    {
+      "id": "RP-04",
+      "behavior": "The list follows the page's current labels on the next view",
+      "suite": "tests/hosted/related-pages-by-label.features.spec.mjs",
+      "fixture": "The RP-01 fixture; label d added to and c removed from the host through REST (journaled)",
+      "assertion": "After the change the list is exactly P3 (2), P2 (2), P2-old (2), N (1), with P1 gone",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/boundary.test.mjs"]
+    },
+    {
+      "id": "RP-05",
+      "behavior": "A page the viewer can't see is neither listed nor counted; a viewer who can see it still gets it",
+      "suite": "tests/hosted/related-pages-by-label.features.spec.mjs",
+      "fixture": "The RP-01 fixture with P3 restricted to the administrator (journaled); the member's saved session",
+      "assertion": "Confluence refuses P3 to the member; the member's list is exactly P2 (2), P2-old (2), P1 (1) with P3's title nowhere in the macro; the administrator's list starts with P3 (3)",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/boundary.test.mjs", "tests/wiring.test.mjs"]
+    },
+    {
+      "id": "RP-07",
+      "behavior": "In a personal space, the macro lists that space's pages sharing the page's labels, ranked, and This space leaves out other spaces' pages",
+      "suite": "tests/hosted/related-pages-by-label.features.spec.mjs",
+      "fixture": "Journaled administrator pages with run-unique labels in the administrator's personal space, made oldest first: P2 (a, b), P3 (a, b, c), P1 (c) and host H (a, b, c) holding the macro with default settings; Y2 (a, b) in the marked fixture space",
+      "assertion": "The rendered list is exactly P3 (3), P2 (2), P1 (1), Y2 absent, and the first row names the personal space",
+      "cleanup": "journal-verified",
+      "lowerLevelTests": ["tests/boundary.test.mjs"]
+    }
+  ]
+}
